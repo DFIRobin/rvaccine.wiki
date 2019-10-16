@@ -2,7 +2,7 @@
 
 `Get-ADComputer -Filter * | select Name > computers.txt`
 
-## Create a key in the registry of these computers remotely (Option 1)
+## Create a key in the registry of the remote computers (Option 1)
 
 `ForEach ($system in Get-Content "computers.txt")`
 
@@ -12,7 +12,7 @@
  `/V Debugger /t REG_SZ /d "C:\folder\rvaccine.exe" } -ComputerName $system`
 
 `}`
-## Create a key in the registry of these computers remotely (Option 2)
+## Create a key in the registry of the remote computers (Option 2)
 `$credential = Get-Credential -Credential DOMAINNAME\Administrator`
 
 `ForEach ($servers in Get-Content "computers.txt")`
