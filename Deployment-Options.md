@@ -2,7 +2,7 @@
 
 `Get-ADComputer -Filter * | select Name > computers.txt`
 
-## Create a key in the registry of these computers remotely
+## Create a key in the registry of these computers remotely (Option 1)
 
 `ForEach ($system in Get-Content "computers.txt")`
 
@@ -11,5 +11,12 @@
 `Invoke-Command { reg add "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\malware.exe"`
  `/V Debugger /t REG_SZ /d "C:\folder\rvaccine.exe" } -ComputerName $system`
 
+`}`
+## Create a key in the registry of these computers remotely (Option 2)
+`$credential = Get-Credential -Credential DAROOT\administrator`
+`ForEach ($servers in Get-Content "computers.txt")`
+`{`
+`Invoke-Command -ComputerName $servers -Credential $credential -ScriptBlock {New-Item -Path HKLM:\Software -Name hsg; 
+New-ItemProperty -Path HKLM:\Software\hsg -Name NewProperty -Value “New PropertyValue”}`
 `}`
 
