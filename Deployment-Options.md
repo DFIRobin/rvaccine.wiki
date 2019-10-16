@@ -18,7 +18,7 @@
 `ForEach ($servers in Get-Content "computers.txt")`
 
 `{`
-`Invoke-Command -ComputerName $servers -Credential $credential -ScriptBlock {New-Item -Path HKLM:\Software -Name hsg; New-ItemProperty -Path HKLM:\Software\hsg -Name NewProperty -Value “New PropertyValue”}`
+`Invoke-Command -ComputerName $servers -Credential $credential -ScriptBlock {New-Item -Path HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options -Name malware.exe; New-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\malware.exe -Name Debugger -Value “C:\folder\rvaccine.exe”}`
 
 `}`
 
