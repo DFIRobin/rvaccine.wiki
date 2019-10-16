@@ -2,7 +2,7 @@
 
 `Get-ADComputer -Filter * | select Name > computers.txt`
 
-## Modify the registry of the other hosts in your AD remotely
+## Create a key in the registry of these computers remotely
 
 `ForEach ($system in Get-Content "computers.txt")`
 
