@@ -13,10 +13,12 @@
 
 `}`
 ## Create a key in the registry of these computers remotely (Option 2)
-`$credential = Get-Credential -Credential DAROOT\administrator`
+`$credential = Get-Credential -Credential DOMAINNAME\Administrator`
+
 `ForEach ($servers in Get-Content "computers.txt")`
 `{`
 `Invoke-Command -ComputerName $servers -Credential $credential -ScriptBlock {New-Item -Path HKLM:\Software -Name hsg; 
 New-ItemProperty -Path HKLM:\Software\hsg -Name NewProperty -Value “New PropertyValue”}`
+
 `}`
 
