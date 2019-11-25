@@ -3,7 +3,7 @@
 `Get-ADComputer -Filter * | select Name > computers.txt`
 
 ## Create a key in the registry of the remote computers (Option 1)
-## Only usable when you are already authenticated on the remote host
+Only usable when you are already authenticated on the remote host
 
 `ForEach ($system in Get-Content "computers.txt")`
 
